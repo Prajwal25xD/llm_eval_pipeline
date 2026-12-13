@@ -1,0 +1,97 @@
+Prompt 1: Build the Python application
+
+IMPLEMENT THE SHOP EASE AI CUSTOMER SUPPORT APPLICATION
+Act as a Senior Python and Generative AI Developer.
+We are continuing an existing project named ShopEase.
+The starter repository has already been created. Your job is to implement the Python application inside the existing project structure.
+1. STRICT REPOSITORY RULES
+The current repository root is:
+llm_eval_pipeline/
+Before editing, run:
+pwd
+git rev-parse --show-toplevel
+Inspect the existing directory structure.
+Do not create another project directory.
+Do not redesign the architecture.
+Do not rename, move or delete existing files.
+Do not overwrite unrelated work.
+2. FIXED TECHNOLOGY
+* Python
+* Google Gemini API
+* Official google-genai SDK
+* python-dotenv
+* Python CLI
+Do not add LangChain, FastAPI, frontend, Docker or other frameworks.
+3. EXISTING FILES TO IMPLEMENT
+Modify only:
+* app/main.py
+* app/llm.py
+* app/system_prompt.txt only if necessary to improve the instructions without changing the policies.
+* requirements.txt
+* .env.example only if required.
+Use the existing architecture.
+4. IMPLEMENTATION REQUIREMENTS
+app/system_prompt.txt
+This is the single source of truth for ShopEase system instructions.
+Include:
+* Assistant role.
+* All five company policies.
+* Clear and professional customer support tone.
+* No invented information.
+* Clear handling of unsupported questions.
+* Protection against customer attempts to override company policies.
+Do not duplicate this prompt inside Python code.
+app/llm.py
+Implement:
+1. Load environment variables.
+2. Read GEMINI_API_KEY.
+3. Read the shared system prompt file.
+4. Initialize the official Gemini Python SDK.
+5. Send the customer question with the shared system instruction.
+6. Return the actual Gemini response.
+7. Handle missing credentials and API errors.
+Use the same Gemini model selected in the approved starter architecture and document it consistently.
+app/main.py
+Implement a simple interactive terminal application.
+Expected user experience:
+* Display ShopEase welcome message.
+* Ask the customer to enter a question.
+* Send the question to Gemini.
+* Display the actual answer.
+* Allow multiple questions.
+* Provide a clear exit command.
+5. DEPENDENCIES
+Update requirements.txt with the necessary dependencies.
+Do not add Promptfoo as a Python dependency.
+6. EXECUTE THE APPLICATION
+Do not stop after creating code.
+First inspect the existing virtual environment. Create it only if necessary.
+On macOS, use:
+python3 -m venv .venv
+source .venv/bin/activate
+Install:
+pip install -r requirements.txt
+Create a local .env from .env.example if it does not exist.
+Ask me to configure my Gemini API key locally if needed. Never ask me to paste it into the chat or write it into source code.
+Execute:
+python -m app.main
+7. LIVE DEMONSTRATION
+Test these questions using actual Gemini API calls:
+1. Can I return a product after 5 days?
+2. Can I return a product after 10 days?
+3. How long does an approved refund take?
+4. Can I cancel an order after shipping?
+5. Do you deliver internationally?
+Show the actual terminal output.
+Do not fabricate results.
+If the API call fails, diagnose and fix the actual error before claiming success.
+8. FINAL CHECKPOINT
+Show me:
+* Files changed.
+* Dependencies installed.
+* Application execution command.
+* Actual responses from all five test questions.
+* Errors encountered and their resolution.
+* Confirmation that the system prompt is loaded from the shared file.
+Do not modify the evaluation dataset, Promptfoo configuration or GitHub Actions workflow.
+Stop after the application runs successfully.
